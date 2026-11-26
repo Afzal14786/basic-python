@@ -1,0 +1,1 @@
+print("hello world baby .. welcome to AI world")
