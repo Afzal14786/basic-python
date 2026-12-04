@@ -1451,3 +1451,474 @@ print(dataset[(dataset == 3) | (dataset == 9)])
 - **Boolean Masking:** Filtering elements based on one or more conditions.
 
 These concepts are important because they allow us to access, extract, and filter data efficiently without writing unnecessary loops.
+
+---
+
+## Reshaping & Manipulating
+
+### 1. Understanding Reshaping in NumPy
+
+Reshaping means changing the structure or dimensions of an array without changing the actual data stored inside it.
+
+In simple words, imagine we have a 1D array containing 12 elements, and we want to arrange those elements into a matrix with 3 rows and 4 columns.
+
+That's exactly what reshaping does!
+
+**Syntax:**
+
+```python
+array.reshape(rows, columns)
+```
+
+We can also pass the dimensions as a tuple:
+
+```python
+array.reshape((rows, columns))
+```
+
+#### Example: Converting a 1D Array into a 2D Array
+
+```python
+import numpy as np
+
+dataset = np.array([1, 2, 5, 4, 8, 9, 6, 2, 3, 4, 7, 6])
+
+# Reshaping the 1D array into a 2D array
+reshaped_data = dataset.reshape(3, 4)
+
+print("Original array:\n", dataset)
+
+print("\nReshaped array:\n", reshaped_data)
+```
+
+**Output:**
+
+```bash
+Original array:
+[1 2 5 4 8 9 6 2 3 4 7 6]
+
+Reshaped array:
+[[1 2 5 4]
+ [8 9 6 2]
+ [3 4 7 6]]
+```
+
+Here, we converted our 1D array into a 2D array containing 3 rows and 4 columns.
+
+Let's understand what happened:
+
+- Original array: 12 elements.
+- New shape: `(3, 4)`.
+- Total elements required: `3 * 4 = 12`.
+
+Everything matches!
+
+**Technical conversation:**
+
+```bash
+Developer: NumPy, can you arrange these 12 elements into 3 rows and 4 columns?
+
+NumPy: Sure! 3 × 4 = 12. Everything fits perfectly.
+
+Developer: What about 4 rows and 2 columns?
+
+NumPy: Bro, where did the other 4 elements go? 💀
+```
+
+#### Important Rule: Number of Elements Must Match
+
+When reshaping an array, the total number of elements must remain the same.
+
+For example:
+
+```python
+dataset = np.array([1, 2, 5, 4, 8, 9, 6, 2, 3, 4, 7, 6])
+
+# This works because 6 * 2 = 12 elements
+print(dataset.reshape(6, 2))
+
+# This also works because 4 * 3 = 12 elements
+print(dataset.reshape(4, 3))
+
+# This will raise a ValueError because 4 * 2 = 8, not 12
+# print(dataset.reshape(4, 2))
+```
+
+**Remember:**
+
+```bash
+Original array elements = New shape's total elements
+
+12 = 3 × 4  ✅
+12 = 6 × 2  ✅
+12 = 4 × 2  ❌
+```
+
+NumPy doesn't create or delete elements during reshaping. It only changes how the existing elements are arranged.
+
+#### Reshaping into More Than Two Dimensions
+
+Reshaping is not limited to 2D arrays. We can also create 3D or higher-dimensional arrays, provided the total number of elements matches.
+
+```python
+dataset = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+
+# Reshaping into a 3D array
+reshaped_3d = dataset.reshape(2, 2, 3)
+
+print(reshaped_3d)
+print("Shape:", reshaped_3d.shape)
+print("Dimensions:", reshaped_3d.ndim)
+```
+
+**Output:**
+
+```bash
+[[[ 1  2  3]
+  [ 4  5  6]]
+
+ [[ 7  8  9]
+  [10 11 12]]]
+
+Shape: (2, 2, 3)
+Dimensions: 3
+```
+
+Here:
+
+- `2` represents the number of blocks.
+- `2` represents the number of rows in each block.
+- `3` represents the number of columns in each block.
+
+Total elements:
+
+```bash
+2 × 2 × 3 = 12
+```
+
+#### Using `-1` in Reshaping
+
+NumPy also provides a convenient way to reshape arrays without manually calculating one of the dimensions.
+
+We can pass `-1` as one of the dimensions, and NumPy automatically calculates the missing dimension.
+
+For example:
+
+```python
+dataset = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+
+reshaped_data = dataset.reshape(-1, 3)
+
+print(reshaped_data)
+print("Shape:", reshaped_data.shape)
+```
+
+**Output:**
+
+```bash
+[[ 1  2  3]
+ [ 4  5  6]
+ [ 7  8  9]
+ [10 11 12]]
+
+Shape: (4, 3)
+```
+
+How did NumPy calculate this?
+
+We provided:
+
+```bash
+Total elements = 12
+Columns = 3
+Rows = ?
+```
+
+Therefore:
+
+```bash
+Rows = 12 / 3 = 4
+```
+
+So NumPy automatically converted `-1` into `4`.
+
+**Important:** We can use `-1` for only one dimension in a reshape operation. NumPy needs enough information to determine the missing dimension.
+
+---
+
+### 2. Understanding `ravel()` in NumPy
+
+The `ravel()` method converts a multidimensional array into a single-dimensional (1D) array.
+
+In simple words, it takes all the elements from a 2D or multidimensional array and arranges them into one continuous 1D array.
+
+**Syntax:**
+
+```python
+array.ravel()
+```
+
+#### Example
+
+```python
+import numpy as np
+
+multi_dataset = np.array([
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12]
+])
+
+raveled_data = multi_dataset.ravel()
+
+print("Original dataset:\n", multi_dataset)
+
+print("\nRaveled dataset:\n", raveled_data)
+
+print("\nOriginal dataset shape:", multi_dataset.shape)
+print("Raveled dataset shape:", raveled_data.shape)
+```
+
+**Output:**
+
+```bash
+Original dataset:
+[[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]]
+
+Raveled dataset:
+[ 1  2  3  4  5  6  7  8  9 10 11 12]
+
+Original dataset shape: (3, 4)
+Raveled dataset shape: (12,)
+```
+
+Notice that the original array still has the shape `(3, 4)`, whereas the raveled array has the shape `(12,)`.
+
+**Important:** `ravel()` does not modify the original array's shape. It returns a new 1D array.
+
+#### Understanding View Behaviour in `ravel()`
+
+One important thing to understand about `ravel()` is that it returns a **view whenever possible**.
+
+What is a view?
+
+A view is another way of looking at the same underlying data stored in memory.
+
+This means that modifying an element through the returned view can also modify the original array.
+
+Let's understand with an example:
+
+```python
+multi_dataset = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+raveled_data = multi_dataset.ravel()
+
+# Modifying the first element of the raveled array
+raveled_data[0] = 100
+
+print("Raveled array:\n", raveled_data)
+
+print("\nOriginal array:\n", multi_dataset)
+```
+
+**Output:**
+
+```bash
+Raveled array:
+[100   2   3   4   5   6]
+
+Original array:
+[[100   2   3]
+ [  4   5   6]]
+```
+
+Why did the original array also change?
+
+Because `ravel()` returned a view in this example. Both arrays refer to the same underlying data.
+
+**Technical conversation:**
+
+```bash
+Developer: I modified the raveled array. Why did the original array change?
+
+NumPy: Because you and I are looking at the same data!
+
+Developer: So, it's a shared memory situation?
+
+NumPy: Exactly. Shared memory, shared consequences. 💀
+```
+
+**Important:** `ravel()` returns a view when possible, but it can return a copy when the original array's memory layout does not allow a view.
+
+---
+
+### 3. Understanding `flatten()` in NumPy
+
+The `flatten()` method also converts a multidimensional array into a 1D array.
+
+At first glance, `flatten()` and `ravel()` look almost identical because both produce a flattened array.
+
+However, there is one important difference.
+
+**`flatten()` always returns a copy of the original array's data.**
+
+This means that modifying the flattened array will never modify the original array.
+
+**Syntax:**
+
+```python
+array.flatten()
+```
+
+#### Example
+
+```python
+import numpy as np
+
+multi_dataset = np.array([
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12]
+])
+
+flattened_data = multi_dataset.flatten()
+
+print("Original dataset:\n", multi_dataset)
+
+print("\nFlattened dataset:\n", flattened_data)
+
+print("\nOriginal dataset shape:", multi_dataset.shape)
+print("Flattened dataset shape:", flattened_data.shape)
+```
+
+**Output:**
+
+```bash
+Original dataset:
+[[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]]
+
+Flattened dataset:
+[ 1  2  3  4  5  6  7  8  9 10 11 12]
+
+Original dataset shape: (3, 4)
+Flattened dataset shape: (12,)
+```
+
+Just like `ravel()`, the original array's shape remains unchanged.
+
+#### Understanding Copy Behaviour in `flatten()`
+
+Let's modify an element in the flattened array and check whether the original array changes.
+
+```python
+multi_dataset = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+flattened_data = multi_dataset.flatten()
+
+# Modifying the first element of the flattened array
+flattened_data[0] = 100
+
+print("Flattened array:\n", flattened_data)
+
+print("\nOriginal array:\n", multi_dataset)
+```
+
+**Output:**
+
+```bash
+Flattened array:
+[100   2   3   4   5   6]
+
+Original array:
+[[1 2 3]
+ [4 5 6]]
+```
+
+Notice that the original array still contains `1`, even though we changed the first element of the flattened array to `100`.
+
+Why?
+
+Because `flatten()` creates an independent copy of the original array's data.
+
+**Technical conversation:**
+
+```bash
+Developer: I modified the flattened array. Why didn't the original change?
+
+NumPy: Because I created a separate copy for you.
+
+Developer: So, I can modify it without worrying about the original?
+
+NumPy: Exactly! Your data, your responsibility. 😂
+```
+
+---
+
+### 4. Difference Between `reshape()`, `ravel()` and `flatten()`
+
+These three methods are important when working with multidimensional arrays, but each serves a different purpose.
+
+| Method      | Purpose                  | Returns                            | Modifies original shape? |
+| ----------- | ------------------------ | ---------------------------------- | ------------------------ |
+| `reshape()` | Changes array dimensions | View when possible, otherwise copy | No                       |
+| `ravel()`   | Converts array into 1D   | View when possible, otherwise copy | No                       |
+| `flatten()` | Converts array into 1D   | Always a copy                      | No                       |
+
+Let's understand their memory behaviour:
+
+**1. `reshape()`**
+
+- Changes the structure of an array.
+- Returns a view whenever possible.
+- May return a copy when a view is not possible.
+- Changing elements in a returned view can affect the original array.
+
+**2. `ravel()`**
+
+- Converts a multidimensional array into a 1D array.
+- Returns a view whenever possible.
+- May return a copy when necessary.
+- Changing elements in a returned view can affect the original array.
+
+**3. `flatten()`**
+
+- Converts a multidimensional array into a 1D array.
+- Always returns a copy.
+- Changes made to the returned array do not affect the original array.
+
+---
+
+### 5. Quick Revision
+
+| Function         | What it does                                                  | Example              |
+| ---------------- | ------------------------------------------------------------- | -------------------- |
+| `reshape()`      | Changes the dimensions of an array                            | `arr.reshape(3, 4)`  |
+| `reshape(-1, 3)` | Automatically calculates the missing dimension                | `arr.reshape(-1, 3)` |
+| `ravel()`        | Converts a multidimensional array into 1D                     | `arr.ravel()`        |
+| `flatten()`      | Converts a multidimensional array into an independent 1D copy | `arr.flatten()`      |
+
+**My key takeaway:**
+
+- **Reshaping:** Changing the structure or dimensions of an array without changing its number of elements.
+- **Raveling:** Converting a multidimensional array into a 1D array, returning a view whenever possible.
+- **Flattening:** Converting a multidimensional array into an independent 1D copy.
+
+**Remember this technical meme:**
+
+```bash
+reshape()  → Change the structure.
+ravel()    → Make it flat, share memory when possible.
+flatten()  → Make it flat, create a separate copy.
+
+NumPy: Same data, different structure. Choose wisely! 🚀
+```
