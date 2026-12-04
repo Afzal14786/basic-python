@@ -362,3 +362,714 @@ Output:
 ```bash
 [0 0 0 0 0]
 ```
+
+---
+
+## arrays properties and functions
+
+### 1. Mathematical Operations on NumPy Arrays
+
+NumPy allows us to perform mathematical operations directly on arrays. These operations are applied **element-wise**, which means the operation is performed on every element of the array.
+
+The common mathematical operators are:
+
+| Operator | Operation      | Description                                  |
+| -------- | -------------- | -------------------------------------------- |
+| `+`      | Addition       | Adds a value to every element                |
+| `-`      | Subtraction    | Subtracts a value from every element         |
+| `*`      | Multiplication | Multiplies every element by a value          |
+| `/`      | Division       | Divides every element by a value             |
+| `//`     | Floor Division | Performs division and rounds the result down |
+| `**`     | Power          | Raises every element to a given power        |
+| `%`      | Modulus        | Returns the remainder after division         |
+
+#### Example
+
+```python
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+print("Addition:", arr + 2)
+print("Subtraction:", arr - 2)
+print("Multiplication:", arr * 2)
+print("Division:", arr / 2)
+print("Floor Division:", arr // 2)
+print("Power:", arr ** 2)
+print("Modulus:", arr % 2)
+```
+
+**Output:**
+
+```bash
+Addition: [3 4 5 6 7 8]
+Subtraction: [-1  0  1  2  3  4]
+Multiplication: [ 2  4  6  8 10 12]
+Division: [0.5 1.  1.5 2.  2.5 3. ]
+Floor Division: [0 1 1 2 2 3]
+Power: [ 1  4  9 16 25 36]
+Modulus: [1 0 1 0 1 0]
+```
+
+**Important:** Unlike normal Python lists, NumPy arrays allow us to perform mathematical operations on all their elements without using a loop.
+
+---
+
+### 2. Aggregation Functions in NumPy
+
+Aggregation means summarising a given dataset into useful numerical information.
+
+For example, when working with a large dataset, we may want to find:
+
+- The sum of all elements.
+- The product of all elements.
+- The minimum and maximum values.
+- The mean and median.
+- The standard deviation and variance.
+- The index of the minimum and maximum values.
+- The percentile of the dataset.
+
+NumPy provides several built-in aggregation functions to perform these operations easily.
+
+#### Creating a Dataset
+
+```python
+import numpy as np
+
+one_D_dataset = np.array([1, 2, 3, 4, 5])
+
+two_D_dataset = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+    [0, 98, 78]
+])
+```
+
+#### 2.1 Sum — `sum()`
+
+The `sum()` function calculates the sum of all the elements in an array.
+
+```python
+print("Sum of 1D dataset:", one_D_dataset.sum())
+print("Sum of 2D dataset:", two_D_dataset.sum())
+```
+
+**Output:**
+
+```bash
+Sum of 1D dataset: 15
+Sum of 2D dataset: 221
+```
+
+#### 2.2 Mean — `mean()`
+
+The `mean()` function calculates the average of all the elements in an array.
+
+**Formula:**
+
+\[
+\bash{Mean} = \frac{\bash{Sum of all elements}}{\bash{Total number of elements}}
+\]
+
+```python
+print("Mean of 1D dataset:", one_D_dataset.mean())
+print("Mean of 2D dataset:", two_D_dataset.mean())
+```
+
+**Output:**
+
+```bash
+Mean of 1D dataset: 3.0
+Mean of 2D dataset: 18.416666666666668
+```
+
+#### 2.3 Product — `prod()`
+
+The `prod()` function calculates the product of all the elements in an array.
+
+```python
+print("Product of 1D dataset:", one_D_dataset.prod())
+print("Product of 2D dataset:", two_D_dataset.prod())
+```
+
+**Output:**
+
+```bash
+Product of 1D dataset: 120
+Product of 2D dataset: 0
+```
+
+The product of the 2D array is `0` because one of its elements is zero.
+
+#### 2.4 Minimum — `min()`
+
+The `min()` function returns the smallest value present in an array.
+
+```python
+print("Minimum value in 1D dataset:", one_D_dataset.min())
+print("Minimum value in 2D dataset:", two_D_dataset.min())
+```
+
+**Output:**
+
+```bash
+Minimum value in 1D dataset: 1
+Minimum value in 2D dataset: 0
+```
+
+#### 2.5 Maximum — `max()`
+
+The `max()` function returns the largest value present in an array.
+
+```python
+print("Maximum value in 1D dataset:", one_D_dataset.max())
+print("Maximum value in 2D dataset:", two_D_dataset.max())
+```
+
+**Output:**
+
+```bash
+Maximum value in 1D dataset: 5
+Maximum value in 2D dataset: 98
+```
+
+#### 2.6 Median — `np.median()`
+
+The median is the middle value of a sorted dataset.
+
+For example:
+
+```bash
+Dataset: [1, 2, 3, 4, 5]
+
+Median = 3
+```
+
+When the dataset contains an even number of elements, the median is the average of the two middle values.
+
+```python
+print("Median of 1D dataset:", np.median(one_D_dataset))
+print("Median of 2D dataset:", np.median(two_D_dataset))
+```
+
+**Output:**
+
+```bash
+Median of 1D dataset: 3.0
+Median of 2D dataset: 5.5
+```
+
+#### 2.7 Mode — `statistics.mode()`
+
+Mode is the value that appears most frequently in a dataset.
+
+Unlike functions such as `sum()` and `mean()`, we can use Python's built-in `statistics` module to calculate the mode.
+
+```python
+import statistics
+import numpy as np
+
+one_D_dataset = np.array([1, 2, 2, 3, 4, 5])
+
+print("Mode of 1D dataset:", statistics.mode(one_D_dataset.tolist()))
+```
+
+**Output:**
+
+```bash
+Mode of 1D dataset: 2
+```
+
+**Working with a 2D array:**
+
+Before calculating the mode of a 2D array using `statistics.mode()`, we can flatten the array into a 1D array.
+
+The `flatten()` method converts a multidimensional array into a single-dimensional array.
+
+```python
+two_D_dataset = np.array([
+    [1, 2, 2],
+    [3, 2, 4]
+])
+
+flattened_array = two_D_dataset.flatten()
+
+print("Flattened array:", flattened_array)
+
+print(
+    "Mode of 2D dataset:",
+    statistics.mode(flattened_array.tolist())
+)
+```
+
+**Output:**
+
+```bash
+Flattened array: [1 2 2 3 2 4]
+Mode of 2D dataset: 2
+```
+
+#### 2.8 Index of Minimum Value — `argmin()`
+
+The `argmin()` function returns the index of the smallest element in an array.
+
+```python
+print("Index of minimum value in 1D array:", one_D_dataset.argmin())
+print("Index of minimum value in 2D array:", two_D_dataset.argmin())
+```
+
+For a 1D array, the returned index is straightforward.
+
+```python
+arr = np.array([10, 20, 5, 40])
+
+print(arr.argmin())
+```
+
+**Output:**
+
+```bash
+2
+```
+
+The minimum value is `5`, and its index is `2`.
+
+**Note:** When working with a multidimensional array, `argmin()` returns the index in the flattened array by default. It does not directly return the row and column.
+
+#### 2.9 Index of Maximum Value — `argmax()`
+
+The `argmax()` function returns the index of the largest element in an array.
+
+```python
+print("Index of maximum value in 1D array:", one_D_dataset.argmax())
+print("Index of maximum value in 2D array:", two_D_dataset.argmax())
+```
+
+For example:
+
+```python
+arr = np.array([10, 20, 5, 40])
+
+print(arr.argmax())
+```
+
+**Output:**
+
+```bash
+3
+```
+
+The maximum value is `40`, and its index is `3`.
+
+**Note:** Just like `argmin()`, `argmax()` returns the flattened index when used on a multidimensional array without specifying an axis.
+
+#### 2.10 Percentile — `np.percentile()`
+
+A percentile tells us the value below which a given percentage of observations in a dataset falls.
+
+For example:
+
+- The 25th percentile is also known as the first quartile (Q1).
+- The 50th percentile is the median (Q2).
+- The 75th percentile is also known as the third quartile (Q3).
+
+We use `np.percentile()` to calculate percentiles.
+
+```python
+print("5th percentile:", np.percentile(one_D_dataset, 5))
+print("9th percentile:", np.percentile(two_D_dataset, 9))
+print("50th percentile:", np.percentile(one_D_dataset, 50))
+```
+
+**Important:** The percentile argument is expressed as a value between `0` and `100`, not between `0` and `1`.
+
+NumPy uses interpolation by default, so the returned percentile does not necessarily have to be an existing element in the array.
+
+#### 2.11 Standard Deviation — `np.std()`
+
+Standard deviation measures how spread out the values in a dataset are from their mean.
+
+- A smaller standard deviation means the values are closer to the mean.
+- A larger standard deviation means the values are more spread out.
+
+```python
+print("Standard deviation of 1D array:", np.std(one_D_dataset))
+print("Standard deviation of 2D array:", np.std(two_D_dataset))
+```
+
+**Output for the 1D array:**
+
+```bash
+1.4142135623730951
+```
+
+By default, NumPy calculates the population standard deviation (`ddof=0`).
+
+#### 2.12 Variance — `np.var()`
+
+Variance measures how far the values in a dataset are spread out from their mean.
+
+It is calculated as the average of the squared differences between each value and the mean.
+
+**Formula:**
+
+\[
+\bash{Variance} = \frac{\sum (x_i - \mu)^2}{N}
+\]
+
+Where:
+
+- \(x_i\) = Each individual value.
+- \(\mu\) = Mean of the dataset.
+- \(N\) = Total number of elements.
+
+```python
+print("Variance of 1D array:", np.var(one_D_dataset))
+print("Variance of 2D array:", np.var(two_D_dataset))
+```
+
+**Output for the 1D array:**
+
+```bash
+2.0
+```
+
+By default, NumPy calculates population variance (`ddof=0`).
+
+---
+
+### 3. Understanding Array Properties
+
+Before performing operations on an array, it is useful to understand its properties.
+
+NumPy provides several attributes that help us understand the structure and data type of an array.
+
+The important properties are:
+
+- `size`
+- `shape`
+- `ndim`
+- `dtype`
+
+Let's understand each one with examples.
+
+#### 3.1 Size — `size`
+
+The `size` attribute returns the total number of elements present in an array.
+
+It works with both 1D and multidimensional arrays.
+
+**Example with a 1D array:**
+
+```python
+import numpy as np
+
+list_num = [1, 2, 3, 4, 5, 6, 4, 5, 8, 8]
+
+numpy_array = np.array(list_num)
+
+print("Size of the array:", numpy_array.size)
+```
+
+**Output:**
+
+```bash
+Size of the array: 10
+```
+
+**Example with a 2D array:**
+
+```python
+arr_2d = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+print("Size of the 2D array:", arr_2d.size)
+```
+
+**Output:**
+
+```bash
+Size of the 2D array: 9
+```
+
+There are 9 elements in total: 3 rows × 3 columns.
+
+#### 3.2 Shape — `shape`
+
+The `shape` attribute returns the dimensions of an array in the form of a tuple.
+
+For a 1D array, it returns the number of elements.
+
+For a 2D array, it returns the number of rows and columns.
+
+**Example with a 1D array:**
+
+```python
+arr_1d = np.array([1, 2, 3, 4, 5])
+
+print("Shape of 1D array:", arr_1d.shape)
+```
+
+**Output:**
+
+```bash
+(5,)
+```
+
+This means the array contains 5 elements.
+
+**Example with a 2D array:**
+
+```python
+arr_2d = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+print("Shape of 2D array:", arr_2d.shape)
+```
+
+**Output:**
+
+```bash
+(3, 3)
+```
+
+Here:
+
+- The first value (`3`) represents the number of rows.
+- The second value (`3`) represents the number of columns.
+
+Therefore, the shape `(3, 3)` means the array has 3 rows and 3 columns.
+
+#### 3.3 Number of Dimensions — `ndim`
+
+The `ndim` attribute returns the number of dimensions (axes) of an array.
+
+For example:
+
+- A 1D array has 1 dimension.
+- A 2D array has 2 dimensions.
+- A 3D array has 3 dimensions.
+
+**Example:**
+
+```python
+array_1d = np.array([1, 2, 3, 4, 5])
+
+array_2d = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+array_3d = np.array([
+    [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+    ]
+])
+
+print("Dimensions of 1D array:", array_1d.ndim)
+print("Dimensions of 2D array:", array_2d.ndim)
+print("Dimensions of 3D array:", array_3d.ndim)
+```
+
+**Output:**
+
+```bash
+Dimensions of 1D array: 1
+Dimensions of 2D array: 2
+Dimensions of 3D array: 3
+```
+
+#### 3.4 Data Type — `dtype`
+
+The `dtype` attribute tells us what type of data an array is storing.
+
+For example, an array may contain:
+
+- Integers
+- Floating-point numbers
+- Unicode strings
+- Boolean values
+
+**Example with a string array:**
+
+```python
+friends_name = np.array([
+    'saloni',
+    'gulam_rabbani',
+    'firoz',
+    'meenal',
+    'kajal'
+])
+
+print(friends_name.dtype)
+```
+
+**Output:**
+
+```bash
+<U13
+```
+
+Let's understand what `<U13` means:
+
+| Part | Meaning                                                           |
+| ---- | ----------------------------------------------------------------- |
+| `<`  | Little-endian byte order notation                                 |
+| `U`  | Unicode string                                                    |
+| `13` | The maximum string length reserved for each element in this array |
+
+Why `13`?
+
+Because `gulam_rabbani` is the longest string in the array, and it contains 13 characters.
+
+**Important:** NumPy automatically determines a suitable data type when creating an array.
+
+For example:
+
+```python
+arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10.5])
+
+print(arr.dtype)
+```
+
+**Output:**
+
+```bash
+float64
+```
+
+Why does it return `float64` instead of `int64`?
+
+Because the array contains both integers and a floating-point value (`10.5`).
+
+NumPy automatically promotes the integers to a compatible common data type so that all elements can be stored in the same array.
+
+---
+
+### 4. Changing Array Data Types — `astype()`
+
+The `astype()` method is used to convert the data type of an array into another data type.
+
+For example, in normal Python, we can convert a string into an integer using `int()`.
+
+```python
+age = '18'
+
+new_age = int(age)
+
+print(new_age)
+print(type(new_age))
+```
+
+Similarly, NumPy provides the `astype()` method to convert the data type of an entire array.
+
+**Syntax:**
+
+```python
+new_array = existing_array.astype(data_type)
+```
+
+The `data_type` parameter specifies the data type into which we want to convert the array.
+
+#### Example: Converting Float Values into Integers
+
+```python
+double_values = np.array([
+    1.1,
+    2.5,
+    3.5,
+    93.87,
+    894.564,
+    0.25,
+    0.651,
+    1.58,
+    5.54
+])
+
+print("Data type before conversion:", double_values.dtype)
+
+print("Original array:", double_values)
+
+# Converting the array into integer values
+int_values = double_values.astype(int)
+
+print("Array after conversion:", int_values)
+
+print("Data type after conversion:", int_values.dtype)
+```
+
+**Output:**
+
+```bash
+Data type before conversion: float64
+
+Original array:
+[1.10000e+00 2.50000e+00 3.50000e+00 9.38700e+01 8.94564e+02
+ 2.50000e-01 6.51000e-01 1.58000e+00 5.54000e+00]
+
+Array after conversion:
+[  1   2   3  93 894   0   0   1   5]
+
+Data type after conversion: int64
+```
+
+**Important:** When converting floating-point numbers into integers using `astype(int)`, NumPy removes the decimal part. It does not round the values to the nearest integer.
+
+For example:
+
+```bash
+2.5  → 2
+3.9  → 3
+93.87 → 93
+```
+
+Also, `astype()` returns a new converted array by default. It does not change the original array.
+
+#### Converting an Array into Strings
+
+We can also convert numerical values into strings.
+
+```python
+arr = np.array([10, 20, 30, 40, 50])
+
+string_array = arr.astype(str)
+
+print(string_array)
+print(string_array.dtype)
+```
+
+---
+
+### 5. Quick Revision
+
+| Attribute / Function | Purpose                                           |
+| -------------------- | ------------------------------------------------- |
+| `array.size`         | Returns the total number of elements              |
+| `array.shape`        | Returns the dimensions of the array as a tuple    |
+| `array.ndim`         | Returns the number of dimensions                  |
+| `array.dtype`        | Returns the data type of the elements             |
+| `array.astype()`     | Converts the array into another data type         |
+| `array.sum()`        | Calculates the sum of all elements                |
+| `array.prod()`       | Calculates the product of all elements            |
+| `array.mean()`       | Calculates the mean                               |
+| `np.median()`        | Calculates the median                             |
+| `statistics.mode()`  | Calculates the mode                               |
+| `array.min()`        | Returns the minimum value                         |
+| `array.max()`        | Returns the maximum value                         |
+| `array.argmin()`     | Returns the index of the minimum value            |
+| `array.argmax()`     | Returns the index of the maximum value            |
+| `np.percentile()`    | Calculates a specified percentile                 |
+| `np.std()`           | Calculates the standard deviation                 |
+| `np.var()`           | Calculates the variance                           |
+| `array.flatten()`    | Converts a multidimensional array into a 1D array |
+
+**My key takeaway:** NumPy provides built-in attributes and functions that make it easier to inspect, manipulate, perform mathematical calculations on, and summarise large datasets without writing unnecessary loops.
