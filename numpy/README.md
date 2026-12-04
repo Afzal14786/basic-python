@@ -351,7 +351,8 @@ Here, `np.eye(3)` creates a 3 × 3 identity matrix.
 
 These are some of the fundamental ways to create arrays and matrices using NumPy.
 
-**Important:** NumPy arrays created using `np.zeros()`, `np.ones()`, and `np.eye()` use floating-point values by default. You can specify an integer data type using `dtype=int`, for example:
+> ![important]
+> NumPy arrays created using `np.zeros()`, `np.ones()`, and `np.eye()` use floating-point values by default. You can specify an integer data type using `dtype=int`, for example:
 
 ```python
 np.zeros(5, dtype=int)
@@ -411,7 +412,8 @@ Power: [ 1  4  9 16 25 36]
 Modulus: [1 0 1 0 1 0]
 ```
 
-**Important:** Unlike normal Python lists, NumPy arrays allow us to perform mathematical operations on all their elements without using a loop.
+> [important]  
+> Unlike normal Python lists, NumPy arrays allow us to perform mathematical operations on all their elements without using a loop.
 
 ---
 
@@ -682,7 +684,8 @@ print("9th percentile:", np.percentile(two_D_dataset, 9))
 print("50th percentile:", np.percentile(one_D_dataset, 50))
 ```
 
-**Important:** The percentile argument is expressed as a value between `0` and `100`, not between `0` and `1`.
+> [important]  
+> The percentile argument is expressed as a value between `0` and `100`, not between `0` and `1`.
 
 NumPy uses interpolation by default, so the returned percentile does not necessarily have to be an existing element in the array.
 
@@ -931,7 +934,8 @@ Why `13`?
 
 Because `gulam_rabbani` is the longest string in the array, and it contains 13 characters.
 
-**Important:** NumPy automatically determines a suitable data type when creating an array.
+> [important]  
+> NumPy automatically determines a suitable data type when creating an array.
 
 For example:
 
@@ -1022,7 +1026,8 @@ Array after conversion:
 Data type after conversion: int64
 ```
 
-**Important:** When converting floating-point numbers into integers using `astype(int)`, NumPy removes the decimal part. It does not round the values to the nearest integer.
+> [important]  
+> When converting floating-point numbers into integers using `astype(int)`, NumPy removes the decimal part. It does not round the values to the nearest integer.
 
 For example:
 
@@ -1076,7 +1081,7 @@ print(string_array.dtype)
 
 ---
 
-## Indexing & Slicing 
+## Indexing & Slicing
 
 ### 1. Understanding Indexing in NumPy Arrays
 
@@ -1246,7 +1251,8 @@ print(dataset[::2])
 print(dataset[::-1])
 ```
 
-**Important:** The stop index is always excluded from the resulting slice. A negative step allows us to traverse the array backwards.
+> [important]  
+> The stop index is always excluded from the resulting slice. A negative step allows us to traverse the array backwards.
 
 ---
 
@@ -1300,7 +1306,8 @@ print(selected_elements)
 [4 6 9]
 ```
 
-**Important:** Fancy indexing creates a copy of the selected data rather than returning a view of the original array.
+> [important]  
+> Fancy indexing creates a copy of the selected data rather than returning a view of the original array.
 
 ---
 
@@ -1416,7 +1423,8 @@ print(dataset[(dataset % 2 == 0) & (dataset % 3 == 0)])
 [6 6]
 ```
 
-**Important:** When combining multiple conditions in NumPy Boolean masking:
+> [important]  
+> When combining multiple conditions in NumPy Boolean masking:
 
 - Use `&` for AND.
 - Use `|` for OR.
@@ -1644,7 +1652,8 @@ Rows = 12 / 3 = 4
 
 So NumPy automatically converted `-1` into `4`.
 
-**Important:** We can use `-1` for only one dimension in a reshape operation. NumPy needs enough information to determine the missing dimension.
+> [important]  
+> We can use `-1` for only one dimension in a reshape operation. NumPy needs enough information to determine the missing dimension.
 
 ---
 
@@ -1698,7 +1707,8 @@ Raveled dataset shape: (12,)
 
 Notice that the original array still has the shape `(3, 4)`, whereas the raveled array has the shape `(12,)`.
 
-**Important:** `ravel()` does not modify the original array's shape. It returns a new 1D array.
+> [important]  
+> `ravel()` does not modify the original array's shape. It returns a new 1D array.
 
 #### Understanding View Behaviour in `ravel()`
 
@@ -1755,7 +1765,8 @@ Developer: So, it's a shared memory situation?
 NumPy: Exactly. Shared memory, shared consequences. 💀
 ```
 
-**Important:** `ravel()` returns a view when possible, but it can return a copy when the original array's memory layout does not allow a view.
+> [important]  
+> `ravel()` returns a view when possible, but it can return a copy when the original array's memory layout does not allow a view.
 
 ---
 
