@@ -1076,6 +1076,8 @@ print(string_array.dtype)
 
 ---
 
+## Indexing & Slicing 
+
 ### 1. Understanding Indexing in NumPy Arrays
 
 Indexing means accessing a specific element from an array using its position (index).
