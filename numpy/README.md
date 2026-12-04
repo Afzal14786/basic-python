@@ -225,7 +225,8 @@ print(ranged_num)
 [ 1  3  5  7  9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49]
 ```
 
-> **Note:** The `stop` parameter is always excluded from the resulting array.
+> [!NOTE]
+> The `stop` parameter is always excluded from the resulting array.
 
 ## 4. Creating 2D Arrays (Matrices)
 
@@ -637,7 +638,8 @@ print(arr.argmin())
 
 The minimum value is `5`, and its index is `2`.
 
-**Note:** When working with a multidimensional array, `argmin()` returns the index in the flattened array by default. It does not directly return the row and column.
+> [!NOTE]
+> When working with a multidimensional array, `argmin()` returns the index in the flattened array by default. It does not directly return the row and column.
 
 #### 2.9 Index of Maximum Value — `argmax()`
 
@@ -664,7 +666,8 @@ print(arr.argmax())
 
 The maximum value is `40`, and its index is `3`.
 
-**Note:** Just like `argmin()`, `argmax()` returns the flattened index when used on a multidimensional array without specifying an axis.
+> [!NOTE]
+> Just like `argmin()`, `argmax()` returns the flattened index when used on a multidimensional array without specifying an axis.
 
 #### 2.10 Percentile — `np.percentile()`
 
