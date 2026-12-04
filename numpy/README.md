@@ -1073,3 +1073,381 @@ print(string_array.dtype)
 | `array.flatten()`    | Converts a multidimensional array into a 1D array |
 
 **My key takeaway:** NumPy provides built-in attributes and functions that make it easier to inspect, manipulate, perform mathematical calculations on, and summarise large datasets without writing unnecessary loops.
+
+---
+
+### 1. Understanding Indexing in NumPy Arrays
+
+Indexing means accessing a specific element from an array using its position (index).
+
+Python follows **zero-based indexing**, which means indexing starts from `0`, not `1`.
+
+For example:
+
+```python
+import numpy as np
+
+dataset = np.array([5, 4, 8, 6, 4, 8, 9, 3, 4, 6, 5])
+```
+
+Let's understand the indexing:
+
+| Element | Index |
+| ------- | ----- |
+| 5       | 0     |
+| 4       | 1     |
+| 8       | 2     |
+| 6       | 3     |
+| 4       | 4     |
+| 8       | 5     |
+| 9       | 6     |
+| 3       | 7     |
+| 4       | 8     |
+| 6       | 9     |
+| 5       | 10    |
+
+Suppose we want to access the 4th element from the array.
+
+Since indexing starts from `0`, the 4th element will have index `3`.
+
+```python
+print("Getting 4th value:", dataset[3])
+```
+
+**Output:**
+
+```bash
+Getting 4th value: 6
+```
+
+#### Negative Indexing
+
+Python and NumPy also support negative indexing.
+
+Instead of starting from `0` on the left, negative indexing starts from `-1` on the right.
+
+For example:
+
+| Element | Negative Index |
+| ------- | -------------- |
+| 5       | -1             |
+| 6       | -2             |
+| 4       | -3             |
+| 3       | -4             |
+| 9       | -5             |
+| 8       | -6             |
+
+**Example:**
+
+```python
+print("Getting the last element:", dataset[-1])
+print("Getting the 4th element from the back:", dataset[-4])
+```
+
+**Output:**
+
+```bash
+Getting the last element: 5
+Getting the 4th element from the back: 3
+```
+
+Negative indexing is useful when we want to access elements from the end of an array without calculating their positive indexes.
+
+---
+
+### 2. Understanding Slicing in NumPy Arrays
+
+Slicing means extracting a specific portion of an array instead of accessing only one element.
+
+Unlike indexing, which returns a specific element, slicing allows us to retrieve multiple elements from an array.
+
+**Syntax:**
+
+```python
+array[start : stop : step]
+```
+
+Slicing accepts three arguments:
+
+| Argument | Description                                           |
+| -------- | ----------------------------------------------------- |
+| `start`  | Starting index from where we want to extract elements |
+| `stop`   | Ending index where slicing stops (excluded)           |
+| `step`   | Number of positions to move between selected elements |
+
+Let's understand with an example:
+
+```python
+import numpy as np
+
+dataset = np.array([5, 4, 8, 6, 4, 8, 9, 3, 4, 6, 5])
+
+print("Slicing from index 3 to 5:", dataset[3:5:1])
+```
+
+**Output:**
+
+```bash
+[6 4]
+```
+
+Here:
+
+- `3` is the starting index.
+- `5` is the stopping index (excluded).
+- `1` means we move one position at a time.
+
+Therefore, we get the elements at index `3` and index `4`.
+
+#### Slicing with Negative Indexing
+
+We can also use negative indexes while slicing an array.
+
+For example:
+
+```python
+print("Slicing using negative indexing:", dataset[-1:5:-1])
+```
+
+**Output:**
+
+```bash
+[5 6 4 3 9]
+```
+
+Here:
+
+- `-1` means we start from the last element.
+- `5` is the stopping index (excluded).
+- `-1` means we move backwards, one position at a time.
+
+#### Slicing Without Specifying All Arguments
+
+We don't always need to provide all three arguments.
+
+NumPy uses default values when arguments are omitted.
+
+```python
+# Get all elements from index 3 onwards
+print(dataset[3:])
+
+# Get elements from the beginning up to index 5 (excluded)
+print(dataset[:5])
+
+# Get all elements
+print(dataset[:])
+
+# Get every second element
+print(dataset[::2])
+
+# Reverse the entire array
+print(dataset[::-1])
+```
+
+**Important:** The stop index is always excluded from the resulting slice. A negative step allows us to traverse the array backwards.
+
+---
+
+### 3. Understanding Fancy Indexing
+
+Fancy indexing allows us to select multiple elements from an array by providing their indexes in the form of a list or another integer array.
+
+Unlike normal indexing, where we generally access one element at a time, fancy indexing lets us select multiple specific positions in a single operation.
+
+**Example:**
+
+```python
+import numpy as np
+
+dataset = np.array([5, 4, 8, 6, 4, 8, 9, 3, 4, 6, 5])
+
+# Selecting multiple indexes at the same time
+print("Getting multiple elements:", dataset[[0, 5, 4, 9]])
+```
+
+**Output:**
+
+```bash
+Getting multiple elements: [5 8 4 6]
+```
+
+Let's understand how it works:
+
+| Index | Selected Element |
+| ----- | ---------------- |
+| 0     | 5                |
+| 5     | 8                |
+| 4     | 4                |
+| 9     | 6                |
+
+We pass the required indexes inside a list, and NumPy returns the corresponding elements in the same order.
+
+**Another example:**
+
+```python
+indexes = [1, 3, 6]
+
+selected_elements = dataset[indexes]
+
+print(selected_elements)
+```
+
+**Output:**
+
+```bash
+[4 6 9]
+```
+
+**Important:** Fancy indexing creates a copy of the selected data rather than returning a view of the original array.
+
+---
+
+### 4. Understanding Boolean Masking
+
+Boolean masking means applying a condition to an array and selecting only those elements that satisfy that condition.
+
+In simple words, we can filter an array based on certain conditions.
+
+For example, suppose we have a dataset and want to retrieve only the elements that are divisible by `2`.
+
+We can use boolean masking to achieve this.
+
+**Example:**
+
+```python
+import numpy as np
+
+dataset = np.array([5, 4, 8, 6, 4, 8, 9, 3, 4, 6, 5])
+
+# Getting only those elements that are divisible by 2
+print(
+    "Boolean masking:",
+    dataset[dataset % 2 == 0]
+)
+```
+
+**Output:**
+
+```bash
+Boolean masking: [4 8 6 4 8 4 6]
+```
+
+Let's understand what is happening here:
+
+First, consider this condition:
+
+```python
+dataset % 2 == 0
+```
+
+This checks whether each element is divisible by `2`.
+
+It returns a Boolean array containing `True` or `False`.
+
+**Example:**
+
+```python
+print(dataset % 2 == 0)
+```
+
+**Output:**
+
+```bash
+[False  True  True  True  True  True False False  True  True False]
+```
+
+Now, when we pass this Boolean array inside the original array:
+
+```python
+dataset[dataset % 2 == 0]
+```
+
+NumPy selects only those elements where the corresponding Boolean value is `True`.
+
+#### More Examples of Boolean Masking
+
+**Example 1: Getting elements greater than 5**
+
+```python
+print(dataset[dataset > 5])
+```
+
+**Output:**
+
+```bash
+[8 6 8 9 6]
+```
+
+**Example 2: Getting elements less than 5**
+
+```python
+print(dataset[dataset < 5])
+```
+
+**Output:**
+
+```bash
+[4 4 3 4]
+```
+
+**Example 3: Getting elements equal to 5**
+
+```python
+print(dataset[dataset == 5])
+```
+
+**Output:**
+
+```bash
+[5 5]
+```
+
+**Example 4: Getting elements divisible by both 2 and 3**
+
+```python
+print(dataset[(dataset % 2 == 0) & (dataset % 3 == 0)])
+```
+
+**Output:**
+
+```bash
+[6 6]
+```
+
+**Important:** When combining multiple conditions in NumPy Boolean masking:
+
+- Use `&` for AND.
+- Use `|` for OR.
+- Use `~` for NOT.
+- Put each individual condition inside parentheses.
+
+For example:
+
+```python
+# Elements greater than 3 AND less than 9
+print(dataset[(dataset > 3) & (dataset < 9)])
+
+# Elements equal to 3 OR equal to 9
+print(dataset[(dataset == 3) | (dataset == 9)])
+```
+
+---
+
+### 5. Quick Revision
+
+| Concept           | Purpose                             | Example                |
+| ----------------- | ----------------------------------- | ---------------------- |
+| Indexing          | Access a specific element           | `dataset[3]`           |
+| Negative Indexing | Access elements from the end        | `dataset[-1]`          |
+| Slicing           | Extract a portion of an array       | `dataset[2:6]`         |
+| Fancy Indexing    | Select multiple specific indexes    | `dataset[[0, 2, 4]]`   |
+| Boolean Masking   | Filter elements based on conditions | `dataset[dataset > 5]` |
+
+**My key takeaway:**
+
+- **Indexing:** Getting one specific element.
+- **Slicing:** Getting a continuous or regularly spaced portion of an array.
+- **Fancy Indexing:** Getting multiple elements using their specific indexes.
+- **Boolean Masking:** Filtering elements based on one or more conditions.
+
+These concepts are important because they allow us to access, extract, and filter data efficiently without writing unnecessary loops.
